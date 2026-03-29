@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explora el catálogo de Maderos Muebles: sofás, mesas, camas y más con diseño moderno y sostenible.">
+    <meta name="keywords" content="muebles, catálogo muebles, muebles modernos, maderos muebles, decoración colombia">
+    <meta name="author" content="Maderos Muebles">
+    <title>Productos - Maderos Muebles</title>
+    <link rel="icon" href="images/fevicon.png" type="image/gif" />
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Loader -->
+    <div class="loader_bg fixed inset-0 bg-white flex items-center justify-center z-50">
+        <img src="images/loading.gif" alt="Cargando..." />
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/573123456789?text=¡Hola! Quiero información sobre los muebles de Maderos." class="fixed bottom-20 right-5 bg-green-500 text-white p-3 rounded-full shadow-lg hover:bg-green-600 transition z-50" target="_blank">
+        <i class="fab fa-whatsapp fa-2x"></i>
+    </a>
+
+    <!-- Chatbot -->
+    <div id="chatbot" class="fixed bottom-20 right-20 bg-white rounded-lg shadow-lg hidden z-50 w-80">
+        <div class="bg-blue-600 text-white p-3 rounded-t-lg flex justify-between">
+            <span>Chatbot Maderos</span>
+            <button id="closeChatbot" class="text-white"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="chatbotMessages" class="p-3 h-64 overflow-y-auto"></div>
+        <div class="p-3 border-t">
+            <input id="chatbotInput" type="text" placeholder="Escribe tu pregunta..." class="w-full p-2 border rounded">
+        </div>
+    </div>
+    <button id="openChatbot" class="fixed bottom-5 right-5 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 transition z-50">
+        <i class="fas fa-comment-dots fa-2x"></i>
+    </button>
+
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="bg-gray-800 text-white w-64 h-full fixed top-0 left-0 transform -translate-x-full transition-transform z-40">
+            <div id="dismiss" class="p-4">
+                <i class="fas fa-arrow-left text-2xl"></i>
+            </div>
+            <ul class="list-unstyled p-4">
+                <li class="mb-2"><a href="index.html" class="text-white hover:text-gray-300">Inicio</a></li>
+                <li class="mb-2"><a href="about.html" class="text-white hover:text-gray-300">Acerca de</a></li>
+                <li class="mb-2"><a href="product.html" class="text-white hover:text-gray-300">Productos</a></li>
+                <li class="mb-2"><a href="blog.html" class="text-white hover:text-gray-300">Blog</a></li>
+                <li class="mb-2"><a href="contact.html" class="text-white hover:text-gray-300">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div id="content">
+            <!-- Header -->
+            <header class="bg-white shadow">
+                <div class="container mx-auto flex items-center justify-between py-4">
+                    <div class="flex items-center">
+                        <a href="index.html">
+                            <img src="images/logo.jpeg" alt="Logo Maderos Muebles" class="w-20 h-20 rounded-full">
+                        </a>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <a href="shop-cart.html" class="relative">
+                            <i class="fas fa-shopping-cart text-2xl text-gray-600"></i>
+                            <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                        </a>
+                        <button id="sidebarCollapse" class="text-gray-600">
+                            <i class="fas fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Productos -->
+            <section class="py-16">
+                <div class="container mx-auto">
+                    <h2 class="text-3xl font-bold text-center mb-8">Nuestros Productos</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/mesa_moderna.jpg" alt="Mesa Moderna" class="w-full h-48 object-cover">
+                            <div class="p-4 text-center">
+                                <p class="text-lg font-semibold">Mesa Moderna</p>
+                                <p class="text-gray-600">$1,200,000 <span class="line-through text-gray-400">$1,500,000</span></p>
+                                <button class="add-to-cart mt-4 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700" data-id="1" data-name="Mesa Moderna" data-price="1200000">Añadir al carrito</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/sofa_nordico.jpg" alt="Sofá Nórdico" class="w-full h-48 object-cover">
+                            <div class="p-4 text-center">
+                                <p class="text-lg font-semibold">Sofá Nórdico</p>
+                                <p class="text-gray-600">$2,800,000 <span class="line-through text-gray-400">$3,200,000</span></p>
+                                <button class="add-to-cart mt-4 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700" data-id="2" data-name="Sofá Nórdico" data-price="2800000">Añadir al carrito</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                            <img src="images/cama_minimalista.jpg" alt="Cama Minimalista" class="w-full h-48 object-cover">
+                            <div class="p-4 text-center">
+                                <p class="text-lg font-semibold">Cama Minimalista</p>
+                                <p class="text-gray-600">$1,800,000 <span class="line-through text-gray-400">$2,000,000</span></p>
+                                <button class="add-to-cart mt-4 bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700" data-id="3" data-name="Cama Minimalista" data-price="1800000">Añadir al carrito</button>
+                            </div>
+                        </div>
+                        <!-- Más productos -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-gray-800 text-white py-8">
+                <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <a href="index.html">
+                            <img src="images/logo.jpeg" alt="Logo Maderos Muebles" class="w-20 h-20 rounded-full">
+                        </a>
+                    </div>
+                    <div>
+                        <ul class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-4">
+                            <li><a href="index.html" class="hover:text-gray-300">Inicio</a></li>
+                            <li><a href="about.html" class="hover:text-gray-300">Acerca de</a></li>
+                            <li><a href="product.html" class="hover:text-gray-300">Productos</a></li>
+                            <li><a href="blog.html" class="hover:text-gray-300">Blog</a></li>
+                            <li><a href="contact.html" class="hover:text-gray-300">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul class="flex space-x-4">
+                            <li><a href="#" class="hover:text-gray-300"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="#" class="hover:text-gray-300"><i class="fab fa-twitter"></i></a></li>
+                            <li><a href="#" class="hover:text-gray-300"><i class="fab fa-instagram"></i></a></li>
+                            <li><a href="#" class="hover:text-gray-300"><i class="fab fa-linkedin"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="container mx-auto mt-8 text-center">
+                    <p>&copy; 2025 Maderos Muebles. Todos los derechos reservados.</p>
+                </-</div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/custom.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const sidebarCollapse = document.getElementById('sidebarCollapse');
+            const dismiss = document.getElementById('dismiss');
+            const overlay = document.querySelector('.overlay');
+
+            sidebarCollapse.addEventListener('click', () => {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            });
+
+            dismiss.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            });
+
+            overlay.addEventListener('click', () => {
+                sidebar.classList.add('-translate-x-full');
+                overlay.classList.add('hidden');
+            });
+
+            // Loader
+            window.addEventListener('load', () => {
+                document.querySelector('.loader_bg').style.display = 'none';
+            });
+
+            // Chatbot
+            const chatbot = document.getElementById('chatbot');
+            const openChatbot = document.getElementById('openChatbot');
+            const closeChatbot = document.getElementById('closeChatbot');
+            const chatbotMessages = document.getElementById('chatbotMessages');
+            const chatbotInput = document.getElementById('chatbotInput');
+
+            openChatbot.addEventListener('click', () => {
+                chatbot.classList.toggle('hidden');
+            });
+
+            closeChatbot.addEventListener('click', () => {
+                chatbot.classList.add('hidden');
+            });
+
+            chatbotInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && chatbotInput.value.trim()) {
+                    const userMessage = chatbotInput.value;
+                    chatbotMessages.innerHTML += `<p class="text-right bg-blue-100 p-2 rounded mb-2">${userMessage}</p>`;
+                    const response = getChatbotResponse(userMessage.toLowerCase());
+                    chatbotMessages.innerHTML += `<p class="bg-gray-100 p-2 rounded mb-2">${response}</p>`;
+                    chatbotInput.value = '';
+                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                }
+            });
+
+            function getChatbotResponse(message) {
+                if (message.includes('horario')) return 'Estamos disponibles de lunes a sábado, de 9:00 a 18:00. ¿En qué te ayudamos?';
+                if (message.includes('envío')) return 'Ofrecemos envíos a todo Colombia. Los costos dependen de la ubicación. ¿A dónde quieres enviar?';
+                if (message.includes('personalizado')) return 'Sí, ofrecemos muebles personalizados. Contáctanos para más detalles.';
+                return '¡Hola! ¿En qué puedo ayudarte hoy? Escribe "horario", "envío" o "personalizado" para más información.';
+            }
+
+            // Cart
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = button.dataset.id;
+                    const name = button.dataset.name;
+                    const price = parseFloat(button.dataset.price);
+                    let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                    const existingItem = cart.find(item => item.id === id);
+                    if (existingItem) {
+                        existingItem.quantity += 1;
+                    } else {
+                        cart.push({ id, name, price, quantity: 1 });
+                    }
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    updateCartCount();
+                    alert(`${name} añadido al carrito`);
+                });
+            });
+
+            updateCartCount();
+        });
+
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
+        }
+    </script>
+</body>
+</html>
